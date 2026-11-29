@@ -42,3 +42,30 @@ export function mmss(total) {
   const s = String(t % 60).padStart(2, '0')
   return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`
 }
+
+// ---- indicadores de saúde ----
+export function diaLocal(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+export function numero(v) {
+  const n = parseFloat(String(v).replace(',', '.'))
+  return Number.isFinite(n) ? n : null
+}
+export function imc(kg, cm) {
+  if (!kg || !cm) return null
+  const m = cm / 100
+  return kg / (m * m)
+}
+export function classeImc(v) {
+  if (v < 18.5) return 'Abaixo do peso'
+  if (v < 25) return 'Peso normal'
+  if (v < 30) return 'Sobrepeso'
+  return 'Obesidade'
+}
+export function idadeEm(dataNasc) {
+  if (!dataNasc) return null
+  const n = new Date(dataNasc + 'T00:00'); const h = new Date()
+  let a = h.getFullYear() - n.getFullYear()
+  if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--
+  return a
+}

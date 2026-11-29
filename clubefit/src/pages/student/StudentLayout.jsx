@@ -14,6 +14,7 @@ export default function StudentLayout() {
         <NavLink to="/aluno" end>Início</NavLink>
         <NavLink to="/aluno/treino">Treino</NavLink>
         <NavLink to="/aluno/agenda">Agenda</NavLink>
+        <NavLink to="/aluno/indicadores">Indicadores</NavLink>
       </nav>
       <Outlet />
     </div>
