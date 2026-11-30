@@ -179,3 +179,10 @@ select:focus, textarea:focus { border-color: var(--red); outline: none; }
 .inline { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; font: inherit; min-height: 44px; }
 .inline:focus { border-color: var(--red); outline: none; }
 .card h2 { margin: 0; }
+
+/* --- logo com ícone --- */
+.logo { display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.logo-sm { flex-direction: row; gap: .7rem; }
+.logo-text { display: block; }
+.logo-sm .logo-text { text-align: left; }
+.logo-img { border-radius: 22%; display: block; }
